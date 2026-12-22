@@ -1,0 +1,41 @@
+# Publishes chatnorris-bookings.zip as a GitHub release on every version tag (1.0.1, without "v").
+# The file name never changes, so this link always serves the latest version:
+# https://github.com/ChatNorris/chatnorris-bookings/releases/latest/download/chatnorris-bookings.zip
+name: Release
+
+on:
+  push:
+    tags: ['*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that every version matches the tag
+        run: |
+          grep -qxF " * Version:           $GITHUB_REF_NAME" chatnorris-bookings.php
+          grep -qF "define( 'CHATNORRIS_BOOKINGS_VERSION', '$GITHUB_REF_NAME' );" chatnorris-bookings.php
+          grep -qxF "Stable tag: $GITHUB_REF_NAME" readme.txt
+          grep -qxF "## $GITHUB_REF_NAME" CHANGELOG.md
+      - run: bin/build.sh
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="## $GITHUB_REF_NAME" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          # The release already exists when the tag was created from the GitHub website.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" chatnorris-bookings.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" chatnorris-bookings.zip --title "$GITHUB_REF_NAME" --notes-file notes.md
+          fi

@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: composer install --no-interaction --no-progress
+      - run: composer lint
+
+  syntax:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.1', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+      - run: php -l chatnorris-bookings.php
+
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        woocommerce: ['9.4.2', 'latest-stable']
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      WP_PATH: /tmp/wordpress
+      WP_TESTS_DB_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+      - run: composer install --no-interaction --no-progress
+      - name: Download WordPress and WooCommerce
+        run: |
+          curl -fsSL -o /tmp/wp.zip https://wordpress.org/latest.zip
+          curl -fsSL -o /tmp/wc.zip https://downloads.wordpress.org/plugin/woocommerce.${{ matrix.woocommerce }}.zip
+          unzip -q /tmp/wp.zip -d /tmp
+          unzip -q /tmp/wc.zip -d /tmp/wordpress/wp-content/plugins
+      - run: composer test
+
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bin/build.sh && unzip -q chatnorris-bookings.zip -d build
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./build/chatnorris-bookings

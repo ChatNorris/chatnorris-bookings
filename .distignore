@@ -1,0 +1,14 @@
+.git
+.github
+.gitignore
+.distignore
+bin
+tests
+vendor
+composer.json
+composer.lock
+phpunit.xml.dist
+phpcs.xml.dist
+README.md
+CHANGELOG.md
+chatnorris-bookings.zip

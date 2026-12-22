@@ -1,0 +1,81 @@
+# Copyright (C) 2026 ChatNorris
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-22T21:00:00+00:00\n"
+"Project-Id-Version: ChatNorris Bookings 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chatnorris-bookings\n"
+"X-Domain: chatnorris-bookings\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: chatnorris-bookings.php:3
+msgid "ChatNorris Bookings"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: chatnorris-bookings.php:4
+msgid "https://docs.chatnorris.ai/en/guias/woocommerce-bookings"
+msgstr ""
+
+#. Description of the plugin
+#: chatnorris-bookings.php:5
+msgid "Lets your ChatNorris agent create WooCommerce Bookings reservations that are pending payment, with their order and payment link. The slot is held for your store's \"Hold stock (minutes)\" time and is confirmed only when the payment arrives."
+msgstr ""
+
+#. Author of the plugin
+#: chatnorris-bookings.php:7
+msgid "ChatNorris"
+msgstr ""
+
+#. Author URI of the plugin
+#: chatnorris-bookings.php:8
+msgid "https://chatnorris.ai"
+msgstr ""
+
+#: chatnorris-bookings.php:235
+msgid "WooCommerce Bookings is not active."
+msgstr ""
+
+#: chatnorris-bookings.php:247
+msgid "Some fields are missing or invalid."
+msgstr ""
+
+#: chatnorris-bookings.php:257
+msgid "This product cannot be booked."
+msgstr ""
+
+#: chatnorris-bookings.php:264
+msgid "The store is busy, please try again."
+msgstr ""
+
+#: chatnorris-bookings.php:301
+msgid "A resource must be chosen."
+msgstr ""
+
+#: chatnorris-bookings.php:315
+#: chatnorris-bookings.php:320
+msgid "This time is no longer available."
+msgstr ""
+
+#: chatnorris-bookings.php:328
+msgid "The order could not be created."
+msgstr ""
+
+#: chatnorris-bookings.php:348
+msgid "ChatNorris: booking pending payment."
+msgstr ""
+
+#: chatnorris-bookings.php:367
+msgid "The booking could not be created."
+msgstr ""
+
+#: chatnorris-bookings.php:397
+msgid "ChatNorris: the payment deadline passed and the time was released."
+msgstr ""

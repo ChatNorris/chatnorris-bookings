@@ -1,0 +1,82 @@
+# Copyright (C) 2026 ChatNorris
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-22T21:00:00+00:00\n"
+"Project-Id-Version: ChatNorris Bookings 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chatnorris-bookings\n"
+"X-Domain: chatnorris-bookings\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: chatnorris-bookings.php:3
+msgid "ChatNorris Bookings"
+msgstr "ChatNorris Bookings"
+
+#. Plugin URI of the plugin
+#: chatnorris-bookings.php:4
+msgid "https://docs.chatnorris.ai/en/guias/woocommerce-bookings"
+msgstr "https://docs.chatnorris.ai/pt/guias/woocommerce-bookings"
+
+#. Description of the plugin
+#: chatnorris-bookings.php:5
+msgid "Lets your ChatNorris agent create WooCommerce Bookings reservations that are pending payment, with their order and payment link. The slot is held for your store's \"Hold stock (minutes)\" time and is confirmed only when the payment arrives."
+msgstr "Permite que seu agente do ChatNorris crie reservas do WooCommerce Bookings pendentes de pagamento, com o pedido e o link de pagamento. O horário fica retido pelo prazo de \"Manter em estoque (minutos)\" da sua loja e só é confirmado quando o pagamento chega."
+
+#. Author of the plugin
+#: chatnorris-bookings.php:7
+msgid "ChatNorris"
+msgstr "ChatNorris"
+
+#. Author URI of the plugin
+#: chatnorris-bookings.php:8
+msgid "https://chatnorris.ai"
+msgstr "https://chatnorris.ai/pt"
+
+#: chatnorris-bookings.php:235
+msgid "WooCommerce Bookings is not active."
+msgstr "O WooCommerce Bookings não está ativo."
+
+#: chatnorris-bookings.php:247
+msgid "Some fields are missing or invalid."
+msgstr "Faltam dados ou eles têm um formato inválido."
+
+#: chatnorris-bookings.php:257
+msgid "This product cannot be booked."
+msgstr "O produto não pode ser reservado."
+
+#: chatnorris-bookings.php:264
+msgid "The store is busy, please try again."
+msgstr "A loja está ocupada, tente novamente."
+
+#: chatnorris-bookings.php:301
+msgid "A resource must be chosen."
+msgstr "É preciso escolher um recurso."
+
+#: chatnorris-bookings.php:315
+#: chatnorris-bookings.php:320
+msgid "This time is no longer available."
+msgstr "O horário não está mais disponível."
+
+#: chatnorris-bookings.php:328
+msgid "The order could not be created."
+msgstr "Não foi possível criar o pedido."
+
+#: chatnorris-bookings.php:348
+msgid "ChatNorris: booking pending payment."
+msgstr "ChatNorris: reserva pendente de pagamento."
+
+#: chatnorris-bookings.php:367
+msgid "The booking could not be created."
+msgstr "Não foi possível criar a reserva."
+
+#: chatnorris-bookings.php:397
+msgid "ChatNorris: the payment deadline passed and the time was released."
+msgstr "ChatNorris: o prazo de pagamento venceu e o horário foi liberado."
