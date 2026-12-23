@@ -28,7 +28,7 @@ msgstr "https://docs.chatnorris.ai/pt/guias/woocommerce-bookings"
 #. Description of the plugin
 #: chatnorris-bookings.php:5
 msgid "Lets your ChatNorris agent create WooCommerce Bookings reservations that are pending payment, with their order and payment link. The slot is held for your store's \"Hold stock (minutes)\" time and is confirmed only when the payment arrives."
-msgstr "Permite que seu agente do ChatNorris crie reservas do WooCommerce Bookings pendentes de pagamento, com o pedido e o link de pagamento. O horário fica retido pelo prazo de \"Manter em estoque (minutos)\" da sua loja e só é confirmado quando o pagamento chega."
+msgstr "Permite que seu agente do ChatNorris crie reservas do WooCommerce Bookings pendentes de pagamento, com o pedido e o link de pagamento. O horário fica retido pelo prazo de \"Reter estoque (minutos)\" da sua loja e só é confirmado quando o pagamento chega."
 
 #. Author of the plugin
 #: chatnorris-bookings.php:7
